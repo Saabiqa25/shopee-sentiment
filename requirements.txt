@@ -1,0 +1,9 @@
+pandas
+numpy
+scipy
+scikit-learn
+nltk
+vaderSentiment
+matplotlib
+wordcloud
+openpyxl

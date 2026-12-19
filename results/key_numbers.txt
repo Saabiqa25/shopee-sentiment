@@ -1,0 +1,22 @@
+KEY NUMBERS - SUPERVISED SENTIMENT ANALYSIS
+============================================================
+LABELS
+  Training texts: 929 (Positive 322, Neutral 290, Negative 317)
+  Test texts:     300 (Positive 90, Neutral 94, Negative 116)
+  Rows covered by labels: 2,808 of 9,097
+  Pilot: Fleiss kappa 0.723, mean pairwise agreement 81.6%
+
+MODEL SELECTION (5-fold CV on training texts only)
+  Chosen: Logistic Regression on text_vader (readable); settings: C=50, min_df=1
+  CV macro-F1 0.772 (sd 0.022); dummy baseline 0.172
+
+TEST SET (300 texts, independent human labels, used once)
+  Supervised: accuracy 0.730 (95% CI 0.680-0.780), macro-F1 0.733 (95% CI 0.685-0.780)
+  VADER:      accuracy 0.563 (95% CI 0.507-0.617), macro-F1 0.542 (95% CI 0.486-0.594)
+  Macro-F1 gap (supervised - VADER): 95% CI +0.120 to +0.262; McNemar exact p = 0.0000
+
+DISTRIBUTION, ALL 9,097 ROWS (supervised: out-of-fold for training rows)
+  Positive: supervised 4,728 (52.0%) | VADER 5,716 (62.8%) | diff -10.8 pp
+  Neutral: supervised 1,652 (18.2%) | VADER 1,502 (16.5%) | diff +1.7 pp
+  Negative: supervised 2,717 (29.9%) | VADER 1,879 (20.7%) | diff +9.2 pp
+  Methods agree on 67.0% of rows
